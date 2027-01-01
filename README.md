@@ -11,6 +11,16 @@ One system that takes daily attendance and turns it into each employee's net sal
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+| | Real project | This demo |
+|---|---|---|
+| Employees on payroll | 30+ | 12 |
+| Teams | Retail shop teams and an online team | Shop and online team |
+| Months of attendance | All 12 months of 2026 | 2 months |
+
+<sub>Real figures are counts only, from my CV and the client's sheets. No salaries or names are shared.</sub>
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
@@ -34,7 +44,7 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 - **Payroll for 30+ employees across a retail shop and an online team.**
 
-<sub>From my CV: scale of the real system.</sub>
+<sub>Scale of the real system, from my CV.</sub>
 
 ## How it works
 
