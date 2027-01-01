@@ -13,7 +13,7 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
@@ -50,11 +50,11 @@ flowchart LR
 
 | Tab / File | What it holds |
 |---|---|
-| Year_Total | What each person was paid per month, with advances shown on their own |
-| Payroll_Jan, Payroll_Feb | Monthly payroll with net salary per employee |
-| Attendance_Jan, Attendance_Feb | Daily attendance, notes and leave alerts |
-| Names | Every employee once, each with their own colour |
 | Settings | Working days, overtime rate, leave allowance and deduction rules |
+| Names | Every employee once, each with their own colour |
+| Attendance_Jan, Attendance_Feb | Daily attendance, notes and leave alerts |
+| Payroll_Jan, Payroll_Feb | Monthly payroll with net salary per employee |
+| Year_Total | What each person was paid per month, with advances shown on their own |
 
 ## Preview
 
@@ -69,6 +69,64 @@ flowchart LR
 **Yearly total with advances shown on their own**
 
 <img src="assets/year-total.png" alt="Yearly total with advances shown on their own" width="100%">
+
+## Walkthrough: every tab in order
+
+The same order the work is done in. All data is made up.
+
+**1. Settings**
+
+All the rules in one place: working days per month, overtime rate, paid leave days, and how many days each absence type deducts. Change a number here and every payroll updates.
+
+<img src="assets/walkthrough/01-settings.png" alt="1. Settings" width="100%">
+
+**2. Names**
+
+The employee list with team, salary, daily hours, incentive eligibility, and start and end dates. Each name has its own colour so it is easy to follow across the month.
+
+<img src="assets/walkthrough/02-names.png" alt="2. Names" width="100%">
+
+**3. Monthly attendance (January)**
+
+One row per employee per day: status, check-in and check-out, worked and overtime hours. Notes like "Bonus 300" or "Deduction 0.25" are read by formulas into their own columns.
+
+<img src="assets/walkthrough/03-attendance-jan.png" alt="3. Monthly attendance (January)" width="100%">
+
+**Status dropdown**
+
+Present, Leave, Absent (no notice), each with its own colour.
+
+<img src="assets/walkthrough/03b-status-dropdown.png" alt="Status dropdown" width="100%">
+
+**Leave alert**
+
+When an employee goes over the paid leave allowance, the alert column flags it on that day.
+
+<img src="assets/walkthrough/03c-leave-alerts.png" alt="Leave alert" width="100%">
+
+**4. Monthly attendance (February)**
+
+The next month in the same layout, with its own working days from Settings.
+
+<img src="assets/walkthrough/04-attendance-feb.png" alt="4. Monthly attendance (February)" width="100%">
+
+**5. Payroll (January)**
+
+Salary due, days present, leave, absence, overtime pay, deductions, advances, bonus, incentive and the final net salary, all calculated from the attendance tab.
+
+<img src="assets/walkthrough/05-payroll-jan.png" alt="5. Payroll (January)" width="100%">
+
+**6. Payroll (February)**
+
+Same calculation for February, including a part-month salary for an employee who left mid-month.
+
+<img src="assets/walkthrough/06-payroll-feb.png" alt="6. Payroll (February)" width="100%">
+
+**7. Year total**
+
+Everything paid per employee across the months, with advances shown separately from net salary.
+
+<img src="assets/walkthrough/07-year-total.png" alt="7. Year total" width="100%">
 
 ## How I built it
 
