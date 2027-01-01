@@ -11,7 +11,7 @@ Attendance was recorded daily, but salaries were worked out by hand at the end o
 - One **Names** tab holds every employee once: team, salary, daily hours, incentive eligibility, start and end dates. Each person keeps the same colour in every tab.
 - One **attendance tab per month**, all in the same layout, so a new month is a copy of the last one.
 - **Notes are read automatically:** typing "Advance 500", "Bonus 300" or "Deduction 0.25" in the notes column moves the amount into the right column.
-- **Leave rules:** a set number of paid leave days per month; leave beyond it is deducted as one day, and an absence without notice as a day and a half. A row is flagged as soon as someone goes over the leave allowance.
+- **Leave rules:** a set number of paid leave days per month; leave beyond it and absences without notice are deducted at the rates set in Settings. A row is flagged as soon as someone goes over the leave allowance.
 - Pays only the days a person was employed that month (**pro-rated** for people who join or leave).
 - Calculates **overtime pay, deductions, advances, bonuses, incentives and net salary** for every employee.
 - A **Year_Total** tab shows what each person was paid per month, with advances shown on their own so nothing is counted twice.
