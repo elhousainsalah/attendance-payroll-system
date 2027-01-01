@@ -21,6 +21,18 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 <sub>Real figures are counts only, from my CV and the client's sheets. No salaries or names are shared.</sub>
 
+
+### Project details
+
+| | |
+|---|---|
+| **Role** | Designed and built it on my own as a freelance project, then rebuilt it into one standard layout |
+| **Client** | A perfume retail business: shop staff and an online team, 30+ employees |
+| **Timeline** | First version in February 2026, rebuilt in December 2026 with all 12 months of 2026 moved into the new layout |
+| **Rules in the sheet** | 4 leave days a month, an absence beyond them deducted as one day, an absence without notice deducted as a day and a half, and an alert when a fifth leave day is given |
+| **Automation** | Day notes such as deduction, advance and bonus are read by formula into their own columns, and deductions given in parts of a day are worked out from the daily wage |
+| **Yearly total** | Salary and advances shown side by side per person, with nothing counted twice |
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
