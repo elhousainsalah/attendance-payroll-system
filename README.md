@@ -35,7 +35,7 @@ One system that takes daily attendance and turns it into each employee's net sal
 | 6 | Added the leave rule and an alert when someone goes over the allowance | COUNTIFS, conditional formatting |
 | 7 | Built the monthly payroll: salary due (pro-rated for joiners and leavers), overtime, deductions, advances, bonus, incentive and net salary | SUMIF, COUNTIFS, VLOOKUP |
 | 8 | Built the yearly total with advances shown on their own, so nothing is counted twice | SUMIF across month tabs |
-| 9 | Checked every total against the source rows before using it | Manual review, AI assistant (Claude) for formula checks |
+| 9 | Checked every total against the source rows before using it | Manual review |
 
 ## Result
 
@@ -55,7 +55,7 @@ Net salary          =ROUND(F2+M2+Q2+R2-O2-P2,2)
 
 ## Tools used
 
-Google Sheets, SUMIF / COUNTIFS, VLOOKUP, Text formulas (LEFT, MID, VALUE), Data validation dropdowns, Conditional formatting, AI assistant (Claude)
+Google Sheets, SUMIF / COUNTIFS, VLOOKUP, Text formulas (LEFT, MID, VALUE), Data validation dropdowns, Conditional formatting
 
 ## Try the sample
 
