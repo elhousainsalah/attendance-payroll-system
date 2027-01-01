@@ -15,12 +15,11 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 | | Real project | This demo |
 |---|---|---|
-| Employees on payroll | 30+ | 12 |
+| Employees on payroll | 30+ | 20 |
 | Teams | Retail shop teams and an online team | Shop and online team |
-| Months of attendance | All 12 months of 2026 | 2 months |
+| Months of attendance | All 12 months of 2026 | 2 months (988 daily rows) |
 
 <sub>Real figures are counts only, from my CV and the client's sheets. No salaries or names are shared.</sub>
-
 
 ### Project details
 
@@ -36,22 +35,57 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- Salaries were worked out by hand at the end of every month.
-- Each month's sheet had a different layout, so mistakes were common and months could not be compared.
-- Advances, bonuses and deductions were written as notes and had to be added up one by one.
-- There was no single yearly figure for what each person was paid.
+Payroll for 30+ employees in a retail shop and an online team was worked out by hand every month from attendance notes. Each month had a different layout, advances, bonuses and deductions were easy to miss, and month-end took about two days.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Salaries worked out by hand every month. | Net salary comes straight out of the attendance sheet. |
-| A different layout each month. | Same layout every month; rules in one Settings tab. |
-| Advances and bonuses added up from notes one by one. | Notes turn into numbers by formula; yearly total ready any time. |
+1. Who was present, on leave or absent without notice each day?
+2. Who has gone beyond the monthly leave allowance?
+3. How much overtime did each person work, and what is it worth?
+4. What is each employee's net salary after deductions, advances, bonuses and incentives?
+5. How much was each person paid across the year?
+
+## How each question is answered
+
+### 1. Who was present, on leave or absent without notice each day?
+
+One row per employee per day, with the status as a coloured dropdown (Present, Leave, Absent (no notice)) and check-in and check-out times that turn into worked hours by formula.
+
+- **This demo:** 20 employees (14 shop, 6 online team); January has 520 daily rows: 457 present, 51 leave and 12 absent without notice.
+- **Where in the sheet:** `Attendance_Jan` · `Attendance_Feb`
+
+### 2. Who has gone beyond the monthly leave allowance?
+
+The paid leave allowance lives in Settings. The moment an employee takes a day beyond it, the Leave Alert column flags that day, and the extra day is deducted in payroll.
+
+- **This demo:** 9 alerts in January and 6 in February.
+- **Where in the sheet:** `Settings` · `Attendance_Jan`
+
+### 3. How much overtime did each person work, and what is it worth?
+
+Overtime hours = worked hours - daily hours. Overtime pay = overtime hours x hourly rate x the overtime rate from Settings (1.5).
+
+- **This demo:** 412 overtime hours in January, worth 26,720.62.
+- **Where in the sheet:** `Attendance_Jan` · `Payroll_Jan`
+
+### 4. What is each employee's net salary after deductions, advances, bonuses and incentives?
+
+Payroll reads the attendance tab: salary due for the days employed, plus overtime, bonus and incentive, minus deductions and advances. Notes like "Advance 1000" or "Deduction 0.25" are read into their own columns by formula.
+
+- **Real project:** month-end payroll for 30+ employees went from about two days to less than an hour.
+- **This demo:** 196,607.18 net in January and 194,264.72 in February, including a part-month salary for an employee who left mid-month.
+- **Where in the sheet:** `Payroll_Jan` · `Payroll_Feb`
+
+### 5. How much was each person paid across the year?
+
+The year total puts each month side by side per employee, with advances shown apart from net salary so nothing is counted twice.
+
+- **This demo:** 413,871.90 paid over two months, of which 23,000 were advances.
+- **Where in the sheet:** `Year_Total`
 
 ## Results
 
@@ -165,12 +199,6 @@ Everything paid per employee across the months, with advances shown separately f
 | **8** | Built the yearly total with advances shown on their own, so nothing is counted twice | SUMIF across month tabs |
 | **9** | Checked every total against the source rows before using it | Manual review |
 
-## Outcome
-
-- Payroll for the whole team comes out of the attendance sheet with no manual sums.
-- Every month has the same layout, so months can be compared and totalled.
-- The yearly salary cost per person is ready at any time.
-
 ## Key formulas
 
 ```
@@ -187,7 +215,11 @@ Net salary          =ROUND(F2+M2+Q2+R2-O2-P2,2)
 
 ## Try the sample
 
-Download [`sample/attendance_payroll_sample.xlsx`](sample/attendance_payroll_sample.xlsx): 12 employees (shop and online team), two full months of attendance, payroll and a yearly total.
+Download [`sample/attendance_payroll_sample.xlsx`](sample/attendance_payroll_sample.xlsx): 20 employees (14 shop, 6 online team), two full months of attendance (988 daily rows), payroll and a yearly total.
+
+## Keywords
+
+`payroll system` · `attendance tracker` · `HR operations` · `leave management` · `overtime calculation` · `net salary` · `timesheet` · `employee management` · `Google Sheets` · `Excel`
 
 ## Skill this project added
 
