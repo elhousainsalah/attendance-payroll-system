@@ -11,6 +11,9 @@ One system that takes daily attendance and turns it into each employee's net sal
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/hr-payroll/) · [Try it yourself](https://elhousainsalah.github.io/p/hr-payroll/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1bYDjC0cDLA-NWflmkUfkSGZedzleWCnSdGzfUSIHTls/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1bYDjC0cDLA-NWflmkUfkSGZedzleWCnSdGzfUSIHTls/copy)
+
 ### Real project vs this demo
 
 | | Real project | This demo |
@@ -35,7 +38,7 @@ One system that takes daily attendance and turns it into each employee's net sal
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [Results](#results) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -199,29 +202,83 @@ Everything paid per employee across the months, with advances shown separately f
 | **8** | Built the yearly total with advances shown on their own, so nothing is counted twice | SUMIF across month tabs |
 | **9** | Checked every total against the source rows before using it | Manual review |
 
-## Key formulas
+## All formulas
 
-```
-Worked hours        =IF(D2="Present",ROUND((F2-E2)*24,2),0)
-Advance from notes  =IF(LEFT(I2,7)="Advance",VALUE(TRIM(MID(I2,8,20))),0)
-Leave alert         =IF(AND(D2="Leave",COUNTIFS($B$2:B2,B2,$D$2:D2,"Leave")>Settings!$B$4),"Over leave allowance","")
-Salary due          =ROUND(MIN(D2,D2*E2/Settings!$B$2),2)
-Net salary          =ROUND(F2+M2+Q2+R2-O2-P2,2)
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | Attendance_Jan, Attendance_Feb | C | Name | `=VLOOKUP(B2,Names!$A:$B,2,FALSE)` | Brings the employee name from Names by Employee ID. |
+| 2 | Attendance_Jan, Attendance_Feb | G | Worked Hours | `=IF(D2="Present",ROUND((F2-E2)*24,2),0)` | Check-out - check-in in hours when Present, otherwise 0. |
+| 3 | Attendance_Jan, Attendance_Feb | H | Overtime Hours | `=MAX(0,G2-VLOOKUP(B2,Names!$A:$E,5,FALSE))` | Worked hours above the employee's daily hours. |
+| 4 | Attendance_Jan, Attendance_Feb | J | Advance | `=IF(LEFT(I2,7)="Advance",VALUE(TRIM(MID(I2,8,20))),0)` | Reads the amount from a day note that starts with Advance. |
+| 5 | Attendance_Jan, Attendance_Feb | K | Bonus | `=IF(LEFT(I2,5)="Bonus",VALUE(TRIM(MID(I2,6,20))),0)` | Reads the amount from a day note that starts with Bonus. |
+| 6 | Attendance_Jan, Attendance_Feb | L | Deduction (days) | `=IF(LEFT(I2,9)="Deduction",VALUE(TRIM(MID(I2,10,20))),0)` | Reads the days from a day note that starts with Deduction. |
+| 7 | Attendance_Jan, Attendance_Feb | M | Leave Alert | `=IF(AND(D2="Leave",COUNTIFS($B$2:B2,B2,$D$2:D2,"Leave")>Settings!$B$4),"Over leave allowance","")` | Flags the day an employee passes the paid leave allowance in Settings. |
+| 8 | Payroll_Jan, Payroll_Feb | B | Name | `=VLOOKUP(A2,Names!$A:$C,2,FALSE)` | Brings the employee name from Names. |
+| 9 | Payroll_Jan, Payroll_Feb | C | Team | `=VLOOKUP(A2,Names!$A:$C,3,FALSE)` | Brings the employee team from Names. |
+| 10 | Payroll_Jan, Payroll_Feb | D | Monthly Salary | `=VLOOKUP(A2,Names!$A:$D,4,FALSE)` | Brings the monthly salary from Names. |
+| 11 | Payroll_Jan, Payroll_Feb | E | Days Employed | `=COUNTIF(Attendance_Jan!B:B,A2)` | Counts the employee's days in the month's attendance. |
+| 12 | Payroll_Jan, Payroll_Feb | F | Salary Due | `=ROUND(MIN(D2,D2*E2/Settings!$B$2),2)` | Salary for the days employed, capped at the full monthly salary. |
+| 13 | Payroll_Jan, Payroll_Feb | G | Days Present | `=COUNTIFS(Attendance_Jan!B:B,A2,Attendance_Jan!D:D,"Present")` | Counts Present days. |
+| 14 | Payroll_Jan, Payroll_Feb | H | Leave Days | `=COUNTIFS(Attendance_Jan!B:B,A2,Attendance_Jan!D:D,"Leave")` | Counts Leave days. |
+| 15 | Payroll_Jan, Payroll_Feb | I | Absent (no notice) | `=COUNTIFS(Attendance_Jan!B:B,A2,Attendance_Jan!D:D,"Absent (no notice)")` | Counts absences without notice. |
+| 16 | Payroll_Jan, Payroll_Feb | J | Overtime Hours | `=SUMIF(Attendance_Jan!B:B,A2,Attendance_Jan!H:H)` | Adds the month's overtime hours. |
+| 17 | Payroll_Jan, Payroll_Feb | K | Daily Wage | `=D2/Settings!$B$2` | Monthly salary / working days in Settings. |
+| 18 | Payroll_Jan, Payroll_Feb | L | Hourly Rate | `=K2/VLOOKUP(A2,Names!$A:$E,5,FALSE)` | Daily wage / daily hours. |
+| 19 | Payroll_Jan, Payroll_Feb | M | Overtime Pay | `=ROUND(J2*L2*Settings!$B$3,2)` | Overtime hours x hourly rate x overtime rate in Settings. |
+| 20 | Payroll_Jan, Payroll_Feb | N | Days Deducted | `=MAX(0,H2-Settings!$B$4)*Settings!$B$5+I2*Settings!$B$6+SUMIF(Attendance_Jan!B:B,A2,Attendance_Jan!L:L)` | Leave beyond the allowance + absences without notice (each x its Settings rate) + deductions from day notes. |
+| 21 | Payroll_Jan, Payroll_Feb | O | Deduction Amount | `=ROUND(N2*K2,2)` | Days deducted x daily wage. |
+| 22 | Payroll_Jan, Payroll_Feb | P | Advances | `=SUMIF(Attendance_Jan!B:B,A2,Attendance_Jan!J:J)` | Adds the month's advances from day notes. |
+| 23 | Payroll_Jan, Payroll_Feb | Q | Bonus | `=SUMIF(Attendance_Jan!B:B,A2,Attendance_Jan!K:K)` | Adds the month's bonuses from day notes. |
+| 24 | Payroll_Jan, Payroll_Feb | R | Incentive | `=IF(VLOOKUP(A2,Names!$A:$F,6,FALSE)="Yes",Settings!$B$7,0)` | Adds the monthly incentive from Settings for eligible staff. |
+| 25 | Payroll_Jan, Payroll_Feb | S | Net Salary | `=ROUND(F2+M2+Q2+R2-O2-P2,2)` | Salary due + overtime + bonus + incentive - deductions - advances. |
+| 26 | Payroll_Jan, Payroll_Feb | Totals row | Totals | `=SUM(D2:D21)` | Total for each column across all employees. |
+| 27 | Year_Total | B | Name | `=VLOOKUP(A2,Names!$A:$B,2,FALSE)` | Brings the employee name from Names. |
+| 28 | Year_Total | C | Jan Paid (net + advances) | `=SUMIF(Payroll_Jan!A:A,A2,Payroll_Jan!S:S)+SUMIF(Payroll_Jan!A:A,A2,Payroll_Jan!P:P)` | January net salary + January advances. |
+| 29 | Year_Total | D | Feb Paid (net + advances) | `=SUMIF(Payroll_Feb!A:A,A2,Payroll_Feb!S:S)+SUMIF(Payroll_Feb!A:A,A2,Payroll_Feb!P:P)` | February net salary + February advances. |
+| 30 | Year_Total | E | Total Paid | `=SUM(C2:D2)` | All months added. |
+| 31 | Year_Total | F | of which Advances | `=SUMIF(Payroll_Jan!A:A,A2,Payroll_Jan!P:P)+SUMIF(Payroll_Feb!A:A,A2,Payroll_Feb!P:P)` | All advances added, shown apart. |
+| 32 | Year_Total | G | Net Salary Paid | `=E2-F2` | Total paid - advances. |
+| 33 | Year_Total | Totals row | Totals | `=SUM(C2:C21)` | Total for each column across all employees. |
 
 ## Tools used
 
 `Google Sheets` · `SUMIF / COUNTIFS` · `VLOOKUP` · `Text formulas (LEFT, MID, VALUE)` · `Data validation dropdowns` · `Conditional formatting`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/attendance_payroll_sample.xlsx`](sample/attendance_payroll_sample.xlsx): 20 employees (14 shop, 6 online team), two full months of attendance (988 daily rows), payroll and a yearly total.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/hr-payroll/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/hr-payroll/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1bYDjC0cDLA-NWflmkUfkSGZedzleWCnSdGzfUSIHTls/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1bYDjC0cDLA-NWflmkUfkSGZedzleWCnSdGzfUSIHTls/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/attendance-payroll-system/raw/main/sample/attendance_payroll_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `Settings` | 7 payroll rules: working days, leave allowance, overtime rate and more |
+| `Names` | 20 employees with salary, shift and hours |
+| `Attendance_Jan / Attendance_Feb` | One row per employee per working day: 520 rows in January, 468 in February 2026 |
+| `Payroll_Jan / Payroll_Feb` | Net pay for 20 employees each month, with a total |
+| `Year_Total` | Each employee's pay for the year so far |
+
+## Limits
+
+- Attendance is typed in each day. It does not read from a fingerprint or card machine.
+- Advances, bonuses and deductions are read from the day note, so the note has to follow the set wording.
+- A new month is a copy of the month tab, added to the year total.
 
 ## Keywords
 
 `payroll system` · `attendance tracker` · `HR operations` · `leave management` · `overtime calculation` · `net salary` · `timesheet` · `employee management` · `Google Sheets` · `Excel`
 
-## Skill this project added
+## What I learned
 
 A linked HR system: one master list feeding every month, rules in one place, and free-text notes turned into numbers by formula.
 
